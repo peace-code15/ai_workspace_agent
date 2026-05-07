@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <h1>{{ app_name }}</h1>
+      <p class="muted">Ask anything about your indexed docs, or generate drafts like emails.</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Summarize the indexed documents in simple bullet points.">Summarize docs</button>
+        <button class="suggestion" data-prompt="Write an email to HR requesting two days leave next week.">Draft leave email</button>
+        <button class="suggestion" data-prompt="Explain FAISS and embeddings in beginner-friendly terms.">Explain FAISS simply</button>
+      </div>
+      <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">Open API docs</a>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <h2>Interactive Assistant</h2>
+        <span id="status-badge" class="status">Ready</span>
+      </header>
+
+      <div id="chat-box" class="chat-box">
+        <article class="message assistant">
+          <p>Hi! I can help you query your knowledge base or draft emails. Try a suggestion or type your own question.</p>
+        </article>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <textarea id="query-input" name="query" rows="3" placeholder="Ask a question..." required></textarea>
+        <div class="composer-actions">
+          <small>Press Enter to send, Shift+Enter for a new line</small>
+          <button id="send-btn" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
